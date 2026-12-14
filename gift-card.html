@@ -205,38 +205,34 @@
         .countdown[hidden] { display: none; }
         .countdown b { color: var(--accent-red); font-weight: 800; }
 
-        /* GIFT CARD (visual in puro CSS) */
+        /* GIFT CARD (grafica reale in assets/img/gift-card.jpg, rapporto 257:169) */
         .card-stage {
             position: relative;
             width: min(78vw, 360px);
-            aspect-ratio: 1.586;
+            aspect-ratio: 257 / 169;
             margin: 20px auto 48px auto;
         }
 
-        .gc {
+        .gc-front {
             position: absolute;
             inset: 0;
-            border-radius: 16px;
-        }
-
-        .gc-back {
-            background: linear-gradient(135deg, #E9BDBD 0%, #D99B9B 55%, #B97979 100%);
-            transform: rotate(9deg) translate(10px, 8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
-        }
-
-        .gc-front {
             overflow: hidden;
-            background: linear-gradient(150deg, #262222 0%, #121212 58%, #0A0A0A 100%);
-            border: 1px solid rgba(217, 155, 155, 0.55);
-            transform: rotate(-4deg);
-            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7), 0 0 60px rgba(217, 155, 155, 0.12);
+            border-radius: 14px;
+            transform: rotate(-3deg);
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7), 0 0 70px rgba(176, 38, 50, 0.3);
             animation: float 7s ease-in-out infinite;
         }
 
+        .gc-img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
         @keyframes float {
-            0%, 100% { transform: rotate(-4deg) translateY(0); }
-            50%      { transform: rotate(-4deg) translateY(-7px); }
+            0%, 100% { transform: rotate(-3deg) translateY(0); }
+            50%      { transform: rotate(-3deg) translateY(-7px); }
         }
 
         /* riflesso che attraversa la carta */
@@ -244,7 +240,7 @@
             content: "";
             position: absolute;
             inset: -20% -60%;
-            background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.13) 50%, transparent 58%);
+            background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.16) 50%, transparent 58%);
             transform: translateX(-60%);
             animation: shine 6s ease-in-out 1.5s infinite;
             pointer-events: none;
@@ -253,90 +249,6 @@
         @keyframes shine {
             0%, 55% { transform: translateX(-60%); }
             100%    { transform: translateX(60%); }
-        }
-
-        .gc-logo {
-            position: absolute;
-            top: 9%;
-            left: 7%;
-            width: 36%;
-            height: auto;
-            /* il file del logo ha uno sfondo nero opaco: con "screen" il nero sparisce */
-            mix-blend-mode: screen;
-        }
-
-        .gc-text {
-            position: absolute;
-            left: 7%;
-            bottom: 9%;
-            text-align: left;
-        }
-
-        .gc-kicker {
-            display: block;
-            font-size: clamp(0.5rem, 2.2vw, 0.62rem);
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--accent-red);
-            font-weight: 600;
-            margin-bottom: 2px;
-        }
-
-        .gc-title {
-            display: block;
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(1.5rem, 7vw, 2.1rem);
-            font-weight: 600;
-            line-height: 1.1;
-            color: var(--text-main);
-        }
-
-        /* nastro + fiocco */
-        .gc-ribbon {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            right: 17%;
-            width: 12%;
-            background: linear-gradient(90deg, #C58383 0%, #EBC3C3 48%, #C58383 100%);
-            box-shadow: -2px 0 8px rgba(0, 0, 0, 0.35), 2px 0 8px rgba(0, 0, 0, 0.35);
-        }
-
-        .gc-bow {
-            position: absolute;
-            top: 50%;
-            right: calc(17% + 6% - 17px);
-            width: 34px;
-            height: 34px;
-            margin-top: -17px;
-        }
-
-        .gc-bow::before,
-        .gc-bow::after {
-            content: "";
-            position: absolute;
-            top: 2px;
-            width: 30px;
-            height: 22px;
-            background: linear-gradient(135deg, #EBC3C3, #C58383);
-            border-radius: 50% 50% 50% 8%;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-        }
-
-        .gc-bow::before { left: -20px; transform: rotate(-22deg); }
-        .gc-bow::after  { right: -20px; transform: scaleX(-1) rotate(-22deg); }
-
-        .gc-knot {
-            position: absolute;
-            top: 6px;
-            left: 50%;
-            width: 16px;
-            height: 16px;
-            margin-left: -8px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 30%, #F6D8D8, #C58383);
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
-            z-index: 2;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -647,16 +559,9 @@ src="https://www.facebook.com/tr?id=1534449559978388&ev=PageView&noscript=1"
 
                 <div class="countdown" id="countdown" hidden></div>
 
-                <div class="card-stage" role="img" aria-label="La Sabina Gift Card di Natale, nera con nastro rosa cipria">
-                    <div class="gc gc-back"></div>
-                    <div class="gc gc-front">
-                        <img class="gc-logo" src="assets/img/logo-sabina-white.svg" alt="">
-                        <div class="gc-ribbon"></div>
-                        <div class="gc-bow"><span class="gc-knot"></span></div>
-                        <div class="gc-text">
-                            <span class="gc-kicker">Natale 2026</span>
-                            <span class="gc-title">Gift Card</span>
-                        </div>
+                <div class="card-stage">
+                    <div class="gc-front">
+                        <img class="gc-img" src="assets/img/gift-card.jpg" width="771" height="507" alt="La Sabina Gift Card di Natale: carta rossa con scritta dorata">
                     </div>
                 </div>
 
