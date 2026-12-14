@@ -523,6 +523,158 @@ src="https://www.facebook.com/tr?id=1534449559978388&ev=PageView&noscript=1"
         </div>
     </header>
 
+    <style>
+        /* Sezione Natale: stesso meccanismo di .theme-neutral, accento rosso solo qui dentro */
+        .theme-christmas { --accent-red: #E8505B; --red-fill: #B3202D; }
+
+        .gift-banner {
+            background-color: var(--bg-light);
+            background-image: radial-gradient(ellipse 55% 90% at 82% 50%, rgba(176, 38, 50, 0.22), transparent 70%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 56px 0;
+            overflow: hidden;
+        }
+
+        .gift-banner-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 36px;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .gift-banner-grid { grid-template-columns: 1fr 360px; gap: 40px; }
+        }
+
+        .gift-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            text-transform: none;
+            letter-spacing: 0;
+            line-height: 1.25;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .gift-banner h2 em { font-style: italic; font-weight: 500; color: var(--accent-red); }
+
+        .gift-banner p {
+            font-size: 0.95rem;
+            font-weight: 200;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 24px;
+            max-width: 550px;
+        }
+
+        .gift-countdown {
+            display: inline-block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: var(--text-main);
+            border: 1px solid rgba(232, 80, 91, 0.55);
+            padding: 7px 14px;
+            border-radius: 40px;
+            margin-bottom: 28px;
+        }
+
+        .gift-countdown[hidden] { display: none; }
+        .gift-countdown b { color: var(--accent-red); font-weight: 800; }
+
+        .gift-btn {
+            display: inline-block;
+            background-color: var(--red-fill);
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 14px 28px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 2px;
+            transition: opacity 0.2s ease;
+        }
+
+        .gift-btn:hover { opacity: 0.9; }
+
+        .gift-card-link {
+            display: block;
+            justify-self: center;
+            width: 100%;
+            max-width: 300px;
+            order: -1;
+            text-decoration: none;
+        }
+
+        @media (min-width: 768px) {
+            .gift-card-link { max-width: 360px; order: 0; }
+        }
+
+        .gift-card-frame {
+            aspect-ratio: 257 / 169;
+            border-radius: 14px;
+            overflow: hidden;
+            transform: rotate(-3deg);
+            box-shadow: 0 22px 44px rgba(0, 0, 0, 0.6), 0 0 60px rgba(176, 38, 50, 0.3);
+            transition: transform 0.4s ease;
+        }
+
+        .gift-card-link:hover .gift-card-frame { transform: rotate(0deg) scale(1.03); }
+
+        .gift-card-frame img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+
+    <section id="gift-card" class="gift-banner theme-christmas">
+        <div class="container">
+            <div class="gift-banner-grid">
+
+                <div>
+                    <span style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 3px; color: var(--accent-red); font-weight: 600; display: block; margin-bottom: 12px;">Natale 2026 · Sabina Gift Card</span>
+                    <h2>Il regalo che <em>non sbaglia</em> mai taglia.</h2>
+                    <p>
+                        Con la Sabina Gift Card chi riceve il regalo sceglie da sé i capi che ama, con il consiglio del nostro staff. Disponibile nei nostri store di Frosinone, Alatri e Veroli.
+                    </p>
+
+                    <div class="gift-countdown" id="giftCountdown" hidden></div>
+                    <div>
+                        <a href="gift-card.html" class="gift-btn" onclick="window.gtag && gtag('event', 'gift_card_home_cta');">Scopri la Gift Card →</a>
+                    </div>
+                </div>
+
+                <a href="gift-card.html" class="gift-card-link" aria-label="Scopri la Sabina Gift Card di Natale" onclick="window.gtag && gtag('event', 'gift_card_home_cta');">
+                    <div class="gift-card-frame">
+                        <img src="assets/img/gift-card.jpg" width="771" height="507" alt="La Sabina Gift Card di Natale: carta rossa con scritta dorata">
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Conto alla rovescia: visibile solo dall'1 al 25 dicembre.
+        (function () {
+            var el = document.getElementById('giftCountdown');
+            var now = new Date();
+            if (now.getMonth() !== 11 || now.getDate() > 25) return;
+            var today = new Date(now.getFullYear(), 11, now.getDate());
+            var xmas = new Date(now.getFullYear(), 11, 25);
+            var days = Math.round((xmas - today) / 86400000);
+            el.innerHTML = days === 0 ? 'Oggi è <b>Natale</b>'
+                         : days === 1 ? 'Manca <b>1 solo giorno</b> a Natale'
+                         : 'Mancano <b>' + days + ' giorni</b> a Natale';
+            el.hidden = false;
+        })();
+    </script>
+
     <section id="about" class="section-padding" style="background-color: var(--bg-dark); padding-top: 80px; padding-bottom: 60px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
         <div class="container" style="max-width: 800px; text-align: center;">
             <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 4px; color: var(--accent-red); font-weight: 600; display: block; margin-bottom: 16px;">Dal 2000</span>
