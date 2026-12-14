@@ -38,7 +38,8 @@
             --bg-light: #1A1A1A;
             --text-main: #F5F5F5;
             --text-muted: #A3A3A3;
-            --accent-red: #D99B9B;
+            --accent-red: #E8505B;   /* rosso per testi e bordi su fondo scuro (5,3:1 sul nero) */
+            --red-fill: #B3202D;     /* rosso della carta per i riempimenti, testo bianco (6,6:1) */
             --border-white: rgba(255, 255, 255, 0.14);
         }
 
@@ -125,7 +126,7 @@
             overflow: hidden;
             border-bottom: 1px solid var(--border-white);
             background:
-                radial-gradient(ellipse 70% 50% at 50% 0%, rgba(217, 155, 155, 0.16), transparent 70%),
+                radial-gradient(ellipse 70% 50% at 50% 0%, rgba(176, 38, 50, 0.24), transparent 70%),
                 var(--bg-dark);
         }
 
@@ -136,7 +137,7 @@
             inset: 0;
             pointer-events: none;
             background-image:
-                radial-gradient(circle, rgba(217, 155, 155, 0.55) 0 1.5px, transparent 2.5px),
+                radial-gradient(circle, rgba(232, 80, 91, 0.5) 0 1.5px, transparent 2.5px),
                 radial-gradient(circle, rgba(245, 245, 245, 0.35) 0 1px, transparent 2px);
             background-size: 120px 120px, 76px 76px;
             background-position: 14px 22px, 51px 8px;
@@ -196,7 +197,7 @@
             letter-spacing: 2px;
             font-weight: 600;
             color: var(--text-main);
-            border: 1px solid rgba(217, 155, 155, 0.5);
+            border: 1px solid rgba(232, 80, 91, 0.55);
             padding: 8px 16px;
             border-radius: 40px;
             margin-bottom: 28px;
@@ -266,8 +267,8 @@
 
         .btn-primary {
             display: inline-block;
-            background-color: var(--accent-red);
-            color: #1A1010;
+            background-color: var(--red-fill);
+            color: #FFFFFF;
             text-decoration: none;
             padding: 16px 34px;
             font-size: 0.78rem;
@@ -475,9 +476,9 @@
         }
 
         .store-actions a:hover {
-            border-color: var(--accent-red);
-            background-color: var(--accent-red);
-            color: #1A1010;
+            border-color: var(--red-fill);
+            background-color: var(--red-fill);
+            color: #FFFFFF;
         }
 
         /* FOOTER */
